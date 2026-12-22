@@ -1,0 +1,28 @@
+#!/bin/sh
+# Strip AI-attribution lines from commit messages (AGENTS.md: "Never put AI
+# attribution in git metadata"). Enabled per clone with:
+#   git config core.hooksPath .githooks
+#
+# Removes, case-insensitively:
+#   - Co-Authored-By trailers naming an AI assistant or its vendor address
+#   - "Generated with <assistant>" lines (with or without the robot emoji)
+# Bypassed by `git commit --no-verify`, and not run by rebase/cherry-pick
+# without an edit, so check rewritten history with `git log --format=%B`.
+
+msg_file="$1"
+[ -f "$msg_file" ] || exit 0
+
+ai='(claude|anthropic|openai|chatgpt|gpt-[0-9]|codex|copilot|gemini|cursor|aider|devin)'
+pattern="^[[:space:]]*co-authored-by:.*${ai}|^[[:space:]]*(🤖[[:space:]]*)?generated (with|by) .*${ai}"
+
+if grep -qiE "$pattern" "$msg_file"; then
+    tmp="${msg_file}.strip.$$"
+    removed=$(grep -iE "$pattern" "$msg_file")
+    # Drop matching lines, then trailing blank lines left behind.
+    grep -viE "$pattern" "$msg_file" |
+        awk '{ lines[NR] = $0 } END { n = NR; while (n > 0 && lines[n] ~ /^[[:space:]]*$/) n--; for (i = 1; i <= n; i++) print lines[i] }' \
+        > "$tmp" && mv "$tmp" "$msg_file"
+    printf 'commit-msg: removed AI attribution line(s):\n%s\n' "$removed" >&2
+fi
+
+exit 0
