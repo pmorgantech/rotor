@@ -1,0 +1,45 @@
+# KiCad hardware tree. General rules (build*/, .venv/, editors) are in the
+# root .gitignore; these apply to hardware/ and its subprojects (panel/, ...).
+
+# Derived outputs: reports, previews, Gerbers, drills, BOMs, PDFs
+build/
+# KiCad's default plot/output folders, if exported outside build/
+gerbers/
+fab/
+plots/
+
+# Automatic backups and autosaves
+*-backups/
+_autosave-*
+\#auto_saved_files\#
+*.bak
+*.bck
+*.kicad_sch-bak
+*.kicad_pcb-bak
+*.sch-bak
+
+# Lock files and caches
+*.lck
+~*.lck
+fp-info-cache
+*.cache
+
+# Per-user project state (window layout, visible layers, selections)
+*.kicad_prl
+
+# Loose report files written next to the project (keep them in build/reports/)
+*-erc.rpt
+*-drc.rpt
+*.rpt
+
+# Exports sometimes written beside the project instead of build/
+*.gbr
+*.drl
+*.gbrjob
+*-job.gbrjob
+*.pos
+*.step.bak
+
+# Python tooling environment for tools/
+.venv/
+__pycache__/

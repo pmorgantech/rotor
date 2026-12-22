@@ -1,0 +1,99 @@
+# Prerequisites
+*.d
+
+# Compiled Object files
+*.slo
+*.lo
+*.o
+*.obj
+
+# Precompiled Headers
+*.gch
+*.pch
+
+# Linker files
+*.ilk
+
+# Debugger Files
+*.pdb
+
+# Compiled Dynamic libraries
+*.so
+*.dylib
+*.dll
+*.so.*
+
+
+# Fortran module files
+*.mod
+*.smod
+
+# Compiled Static libraries
+*.lai
+*.la
+*.a
+*.lib
+
+# Executables
+*.exe
+*.out
+*.app
+
+# Build directories
+build/
+Build/
+build-*/
+
+# CMake generated files
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+install_manifest.txt
+compile_commands.json
+
+# Temporary files
+*.tmp
+*.log
+*.bak
+*.swp
+
+# vcpkg
+vcpkg_installed/
+
+# debug information files
+*.dwo
+
+# test output & cache
+Testing/
+.cache/
+
+# The bare "Makefile" pattern above is for CMake-generated makefiles; these
+# hand-written entry points must stay tracked:
+!/Makefile
+!/hardware/Makefile
+
+# Any build profile directory (build/, build-debug/, build-release/, ...)
+build*/
+
+# Serial logs and local tooling
+logs/
+.venv/
+.codegraph/
+docs/archive/
+
+# Editors and OS
+.vscode/
+.idea/
+*~
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+
+# Claude Code per-user settings (shared config is .claude/settings.json)
+.claude/settings.local.json
+.claude/worktrees/
+
+# KiCad-specific rules live in hardware/.gitignore
