@@ -9,6 +9,9 @@ the entries that change them.
 
 ### Added
 
+- Parallax design target, mirrored 16-jack panel studies, printable front and
+  P0–P6 bench plan with hardware verification gates. No board revision issued.
+
 - Project bootstrap from `docs/embedded-project-bootstrap-template.md`: `AGENTS.md`, `CLAUDE.md`, `hardware/AGENTS.md`.
 - Project skills in `.agents/skills/` (linked from `.claude/skills`): `kicad` (with electrical-review, Eurorack mechanical and validation references) and `ui-ux` (with front-panel and interaction references).
 - Skeleton docs: project principles, roadmap (Phase 0), architecture, UI design constraints.

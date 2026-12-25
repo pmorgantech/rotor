@@ -1,6 +1,16 @@
-# eurorack_project
+# Parallax
 
-Template for a Eurorack microcontroller project, covering both hardware (KiCad) and firmware.
+Parallax is the working name for Rotor, a 36 HP Eurorack oscillator with
+two independent cursors in a shared wavetable bank. Listen to A and B
+separately or use MAIN for cross-modulation, mixing and wavefolding.
+
+![Parallax in the Contour layout and Tide colors](docs/panel/angle.jpg)
+
+[Panel gallery and controls](docs/ui-design-constraints.md) · [Full-size print](docs/panel/print.pdf) · [Bench builds P0–P6](docs/prototype.md)
+
+**Phase 0 · design and bootstrap.** First listen with the ESP32-P4 Core Dev Kit
+and one stereo PCM5102. Add four XY pots before building the complete panel.
+The mockups show the intended rack instrument. Bench verification is open.
 
 ## Map
 
